@@ -1,0 +1,32 @@
+name: Agent VCR Regression Check
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  vcr-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+
+      - name: Build agentvcr
+        run: go build -o agentvcr ./cmd/agentvcr/
+
+      - name: Run golden trace regression
+        run: |
+          if [ -d "cassettes/golden" ]; then
+            for golden in cassettes/golden/*.json; do
+              actual="cassettes/actual/$(basename $golden)"
+              if [ -f "$actual" ]; then
+                echo "Comparing $golden vs $actual"
+                ./agentvcr diff "$golden" "$actual" || exit 1
+              fi
+            done
+          else
+            echo "No golden cassettes found — skipping"
+          fi
