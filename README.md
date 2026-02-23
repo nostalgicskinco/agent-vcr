@@ -1,5 +1,10 @@
 # Agent VCR
 
+[![CI](https://github.com/airblackbox/agent-vcr/actions/workflows/ci.yml/badge.svg)](https://github.com/airblackbox/agent-vcr/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/airblackbox/agent-vcr/blob/main/LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-3776AB.svg?logo=python&logoColor=white)](https://python.org)
+
+
 **A VCR for AI agents.** Record agent tool calls and LLM interactions, save them as cassettes, replay them deterministically, and diff runs to detect behavioral drift.
 
 ## Quick Start
