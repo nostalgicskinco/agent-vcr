@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
 from typing import Any
 
@@ -28,7 +28,7 @@ class Interaction(BaseModel):
     """A single recorded event in an agent run."""
     sequence: int = 0
     interaction_type: InteractionType
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     
     # Tool call fields
     tool_name: str | None = None
@@ -55,7 +55,7 @@ class Cassette(BaseModel):
     agent_id: str = ""
     task: str = ""
     status: CassetteStatus = CassetteStatus.RECORDING
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     completed_at: datetime | None = None
     
     interactions: list[Interaction] = Field(default_factory=list)
@@ -81,11 +81,11 @@ class Cassette(BaseModel):
 
     def complete(self) -> None:
         self.status = CassetteStatus.COMPLETE
-        self.completed_at = datetime.utcnow()
+        self.completed_at = datetime.now(timezone.utc)
 
     def fail(self) -> None:
         self.status = CassetteStatus.FAILED
-        self.completed_at = datetime.utcnow()
+        self.completed_at = datetime.now(timezone.utc)
 
     @property
     def tool_calls(self) -> list[Interaction]:
