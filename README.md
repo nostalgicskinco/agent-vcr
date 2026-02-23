@@ -38,7 +38,7 @@ agent-vcr diff <cassette-a> <cassette-b>
 
 ## Part of the AIR Platform
 
-Agent VCR is one component of the [AIR Blackbox Gateway](https://github.com/nostalgicskinco/air-blackbox-gateway) ecosystem.
+Agent VCR is one component of the [AIR Blackbox Gateway](https://github.com/airblackbox/gateway) ecosystem.
 
 ## License
 
